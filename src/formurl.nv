@@ -191,9 +191,9 @@ pub fn serialise_into(var out: Bytes, off: Int, pairs: [(Str, Str)]) -> Bytes []
             bytes.set_u8(out, at, '&')
             at = at + 1
         first = false
-        at = encode_into(out, at, p.0)
+        at = encode_into(var out, at, p.0)
         bytes.set_u8(out, at, '=')
-        at = encode_into(out, at + 1, p.1)
+        at = encode_into(var out, at + 1, p.1)
     out
 
 // How many bytes `serialise` writes.

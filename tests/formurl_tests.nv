@@ -204,7 +204,7 @@ fn test_serialise_round_trips_through_parse() [io]
 
     test.case("the buffer form writes the same bytes at an offset")
     var buf = bytes.zeros(formurl.serialised_len(pairs) + 2)
-    formurl.serialise_into(buf, 1, pairs)
+    formurl.serialise_into(var buf, 1, pairs)
     test.assert(bytes.to_str(bytes.slice(buf, 1, 1 + str.len(text))) == text)
     test.assert(bytes.byte_at(buf, 0) == Some(0))
 

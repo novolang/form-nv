@@ -1,6 +1,6 @@
 [package]
 name        = "form-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "HTML form bodies decoded from bytes: `application/x-www-form-urlencoded` to the WHATWG parser and serialiser, as ranges into the caller's own bytes, and `multipart/form-data` as a feed-and-drain reader that answers part headers and body ranges and never holds a part, with per-part and total limits that refuse rather than grow.  Typed field reads whose refusals name the field.  The urlencoded scanner is `@value` state and builds for a microcontroller."
 license     = "Apache-2.0"
 
@@ -19,6 +19,11 @@ stability   = "experimental"
 # the emitted LLVM and checks that no function in `formscan` calls the
 # allocator.
 layer       = "core"
+
+# Only `formscan` is claimed for a device.  The other modules name
+# `Bytes` or `Str`, which the embedded runtime does not define, so the
+# audit's firmware probe leaves them out.
+host_modules = ["formerr", "formfield", "formpart", "formurl"]
 
 category    = "web"
 

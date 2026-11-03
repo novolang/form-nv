@@ -9,6 +9,8 @@ with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
 The manifest names the modules that are host-only (`host_modules`), so the audit's firmware probe, which claims `formscan` alone, builds for the microcontroller.  No signature and no behaviour changed.
 
+This release requires novo 0.23.0 or later.
+
 ## 0.1.1 — 2026-10-25
 
 A call that passes a variable to a `var` parameter now writes the `var` marker, which the 0.21.1 compiler asks for (E2050).  The package needs Novo 0.21.1 or later.  No signature and no behaviour changed.

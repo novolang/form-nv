@@ -219,22 +219,14 @@ fn scan_bad_escape(s: FormScan) -> Bool []
 // not one.
 pub @tier(embedded)
 fn hex_value(byte: Int) -> Int []
-    if byte >= '0' and byte <= '9'
-        return byte - '0'
-    if byte >= 'A' and byte <= 'F'
-        return byte - 'A' + 10
-    if byte >= 'a' and byte <= 'f'
-        return byte - 'a' + 10
-    0 - 1
+    ascii.hex_value(byte)
 
 // The upper-case hexadecimal digit for a value from 0 to 15.
 //
 // The serialiser of the WHATWG URL Standard writes upper case.
 pub @tier(embedded)
 fn hex_digit(value: Int) -> Int []
-    if value < 10
-        return '0' + value
-    'A' + value - 10
+    ascii.hex_digit(value, true)
 
 // Whether a byte is written as itself by the WHATWG serialiser: an
 // ASCII letter or digit, `*`, `-`, `.` or `_`.
@@ -243,7 +235,7 @@ fn hex_digit(value: Int) -> Int []
 // it alone.
 pub @tier(embedded)
 fn byte_safe(byte: Int) -> Bool []
-    byte >= 'a' and byte <= 'z' or byte >= 'A' and byte <= 'Z' or byte >= '0' and byte <= '9' or byte == '*' or byte == '-' or byte == '.' or byte == '_'
+    ascii.is_alnum(byte) or byte == '*' or byte == '-' or byte == '.' or byte == '_'
 
 // How many bytes one byte serialises to: 1 for a safe byte and for a
 // space, which becomes `+`, and 3 for any other.

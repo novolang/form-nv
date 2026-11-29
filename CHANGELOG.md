@@ -5,6 +5,13 @@ All notable changes to form-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.3 — 2026-11-29
+
+### Changed
+
+- `formscan.hex_value`, `formscan.hex_digit` and `formscan.byte_safe` are thin wrappers over `ascii.hex_value`, `ascii.hex_digit` and `ascii.is_alnum`, and `formfield` and `formpart` test digits and letters with `ascii.is_digit` and `ascii.is_alnum`.  No signature and no answer changes.
+- The toolchain floor is 0.26.3, the release that has these calls.
+
 ## 0.1.2 — 2026-11-02
 
 The manifest names the modules that are host-only (`host_modules`), so the audit's firmware probe, which claims `formscan` alone, builds for the microcontroller.  No signature and no behaviour changed.

@@ -285,7 +285,7 @@ fn digits(s: Str, from: Int, to: Int) -> Bool
         return false
     for i in from..to
         let b = str.byte_at_or(s, i, 0)
-        if b < '0' or b > '9'
+        if not ascii.is_digit(b)
             return false
     true
 
@@ -294,7 +294,7 @@ fn digit_run(s: Str, i: Int) -> Int
     var k = i
     for j in i..str.len(s)
         let b = str.byte_at_or(s, j, 0)
-        if b < '0' or b > '9'
+        if not ascii.is_digit(b)
             break
         k = j + 1
     k - i

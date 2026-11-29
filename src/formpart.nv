@@ -704,4 +704,4 @@ fn param(params: [(Str, Str)], name: Str) -> ?Str
 // Whether a byte may stand in a boundary (RFC 2046 section 5.1.1,
 // `bchars`).
 fn bchar(b: Int) -> Bool
-    b >= 'a' and b <= 'z' or b >= 'A' and b <= 'Z' or b >= '0' and b <= '9' or str.contains("'()+_,-./:=? ", str.from_byte(b))
+    ascii.is_alnum(b) or str.contains("'()+_,-./:=? ", str.from_byte(b))
